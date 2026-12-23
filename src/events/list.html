@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="mb-0">Events</h2>
+  {% if user.is_organizer %}<a class="btn btn-primary" href="{% url 'event_create' %}">+ Create Event</a>{% endif %}</div>
+<form class="row g-2 mb-4" method="get">
+  <div class="col-md-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Search events, venue or club" aria-label="Search"></div>
+  <div class="col-md-2"><select class="form-select" name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input class="form-control" type="date" name="date" value="{{ date }}" aria-label="Date"></div>
+  <div class="col-md-2"><select class="form-select" name="when" aria-label="When"><option value="upcoming" {% if when == 'upcoming' %}selected{% endif %}>Upcoming</option><option value="past" {% if when == 'past' %}selected{% endif %}>Past</option><option value="all" {% if when == 'all' %}selected{% endif %}>All</option></select></div>
+  <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary flex-fill">Search</button><a class="btn btn-outline-secondary" href="{% url 'event_list' %}">Clear</a></div>
+</form>
+<div class="row g-3">
+  {% for event in page %}<div class="col-md-6 col-lg-4">{% include "event_card.html" %}</div>
+  {% empty %}<p class="text-mut">No events match your search. Clear the filters to see all events.</p>{% endfor %}
+</div>
+{% include "pagination.html" %}
+{% endblock %}

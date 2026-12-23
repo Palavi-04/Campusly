@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card auth-card shadow-sm"><div class="card-body p-4">
+  <h2 class="text-center mb-1">Welcome back</h2>
+  <p class="text-center text-mut">Log in to your Campusly account</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "form_fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary w-100" type="submit">Login</button>
+  </form>
+  <div class="d-flex justify-content-between small mt-3"><a href="{% url 'password_reset' %}">Forgot password?</a><a href="{% url 'register' %}">Create an account</a></div>
+</div></div>
+{% endblock %}

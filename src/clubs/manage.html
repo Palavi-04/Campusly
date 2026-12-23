@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Approve clubs{% endblock %}
+{% block content %}
+<h2>Club approvals</h2>
+<div class="card"><div class="table-responsive"><table class="table mb-0 align-middle"><thead class="table-light"><tr><th>Club</th><th>Leader</th><th>Status</th><th>Action</th></tr></thead>
+{% for c in clubs %}<tr><td><a href="{% url 'club_detail' c.pk %}">{{ c.name }}</a></td><td>{{ c.leader.name|default:"-" }}</td><td>{{ c.get_status_display }}</td><td class="d-flex gap-1">
+  {% if c.status != 'APPROVED' %}<form method="post" action="{% url 'club_status' c.pk 'approve' %}">{% csrf_token %}<button class="btn btn-success btn-sm">Approve</button></form>{% endif %}
+  {% if c.status != 'REJECTED' %}<form method="post" action="{% url 'club_status' c.pk 'reject' %}">{% csrf_token %}<button class="btn btn-danger btn-sm">Reject</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="text-mut">No clubs.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

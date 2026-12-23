@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<nav class="small mb-3"><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a> &rsaquo; Attendance</nav>
+<div class="row g-4">
+  <div class="col-lg-5"><div class="card"><div class="card-body" id="scanner" data-url="{% url 'attendance_scan' %}" data-event="{{ event.pk }}" data-csrf="{{ csrf_token }}">
+    <h5>Scan QR code</h5>
+    <div id="reader" class="mb-2"></div>
+    <button class="btn btn-primary btn-sm mb-3" id="start-camera" type="button">Start camera</button>
+    <form id="manual-form" class="d-flex gap-2 mb-3"><input id="manual-token" class="form-control" placeholder="Or paste the QR code text" aria-label="QR code text"><button class="btn btn-outline-primary">Mark</button></form>
+    <div id="scan-result" role="status"></div>
+  </div></div></div>
+  <div class="col-lg-7"><div class="card"><div class="card-body">
+    <div class="d-flex justify-content-between"><h5>Participants</h5><span class="badge bg-success align-self-start">{{ attended }} / {{ total }} attended</span></div>
+    <div class="table-responsive"><table class="table align-middle">
+      <thead class="table-light"><tr><th>Name</th><th>Roll No.</th><th>Status</th></tr></thead>
+      {% for r in registrations %}<tr><td>{{ r.user.name }}</td><td>{{ r.user.roll_no|default:"-" }}</td><td>{% if r.attended %}<span class="badge bg-success">Present</span>{% else %}<span class="badge bg-secondary">Not yet</span>{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="3" class="text-mut">No registrations yet.</td></tr>{% endfor %}
+    </table></div>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'event_export' event.pk %}">Export CSV</a>
+  </div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+{% load static %}<script src="{% static 'js/scanner.js' %}"></script>
+{% endblock %}

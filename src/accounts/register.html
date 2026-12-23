@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="card auth-card shadow-sm" style="max-width:560px"><div class="card-body p-4">
+  <h2 class="text-center mb-3">Create your account</h2>
+  <form method="post" novalidate>{% csrf_token %}{% include "form_fields.html" %}
+    <button class="btn btn-primary w-100">Register</button></form>
+  <p class="text-center small mt-3 mb-0">Already registered? <a href="{% url 'login' %}">Login</a></p>
+</div></div>
+{% endblock %}

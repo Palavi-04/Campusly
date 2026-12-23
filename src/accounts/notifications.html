@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h2>Notifications</h2>
+{% for n in items %}<div class="card mb-2"><div class="card-body"><div class="d-flex justify-content-between"><b>{{ n.subject }}</b><span class="text-mut small">{{ n.created_at|date:"d M Y, h:i A" }}</span></div><p class="mb-0 mt-1" style="white-space:pre-line">{{ n.message }}</p></div></div>
+{% empty %}<p class="text-mut">You have no notifications.</p>{% endfor %}
+{% endblock %}

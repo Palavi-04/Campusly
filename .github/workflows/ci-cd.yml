@@ -1,0 +1,80 @@
+name: Campusly CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  SECRET_KEY: ci-only-secret-key
+  DEBUG: "False"
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        working-directory: .
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Lint with flake8
+        run: |
+          flake8 . --config ../.flake8 --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 . --config ../.flake8 --count --exit-zero --statistics
+
+      - name: Django system check
+        run: python manage.py check
+
+      - name: Check for missing migrations
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run tests with coverage
+        run: |
+          coverage run manage.py test
+          coverage report --fail-under=60
+
+  release:
+    name: Release (package artifact)
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create release package
+        run: zip -r campusly-${{ github.sha }}.zip . -x ".git/*" ".github/*"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: campusly-release
+          path: campusly-${{ github.sha }}.zip
+
+  deploy:
+    name: Deploy to production
+    needs: release
+    runs-on: ubuntu-latest
+    environment: production        # add required reviewers = manual approval (Continuous Delivery)
+    steps:
+      - name: Trigger deployment on the hosting platform
+        run: curl -fsS -X POST "${{ secrets.DEPLOY_HOOK_URL }}"

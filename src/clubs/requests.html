@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<nav class="small mb-3"><a href="{% url 'club_detail' club.pk %}">{{ club.name }}</a> &rsaquo; Members &amp; requests</nav>
+<h4>Pending requests</h4>
+<div class="card mb-4"><div class="table-responsive"><table class="table mb-0 align-middle"><thead class="table-light"><tr><th>Student</th><th>Roll No.</th><th>Requested</th><th>Action</th></tr></thead>
+{% for m in pending %}<tr><td>{{ m.user.name }}</td><td>{{ m.user.roll_no|default:"-" }}</td><td>{{ m.requested_on|date:"d M Y" }}</td><td class="d-flex gap-1">
+  <form method="post" action="{% url 'membership_action' m.pk 'approve' %}">{% csrf_token %}<button class="btn btn-success btn-sm">Approve</button></form>
+  <form method="post" action="{% url 'membership_action' m.pk 'reject' %}">{% csrf_token %}<button class="btn btn-danger btn-sm">Reject</button></form></td></tr>
+{% empty %}<tr><td colspan="4" class="text-mut">No pending requests.</td></tr>{% endfor %}</table></div></div>
+<h4>Members ({{ members|length }})</h4>
+<div class="card"><ul class="list-group list-group-flush">{% for m in members %}<li class="list-group-item">{{ m.user.name }} <span class="text-mut small">{{ m.user.email }}</span></li>{% empty %}<li class="list-group-item text-mut">No members yet.</li>{% endfor %}</ul></div>
+{% endblock %}

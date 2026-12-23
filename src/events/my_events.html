@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My Events{% endblock %}
+{% block content %}
+<h2>My Events</h2>
+{% for r in registrations %}<div class="card mb-2"><div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div><a class="fw-semibold" href="{% url 'event_detail' r.event.pk %}">{{ r.event.title }}</a><div class="text-mut small">{{ r.event.date|date:"d M Y" }} &middot; {{ r.event.venue }}</div></div>
+  <div>{% if r.attended %}<span class="badge bg-success">Attended</span>{% elif r.event.is_past %}<span class="badge bg-secondary">Missed</span>{% else %}<span class="badge bg-primary">Registered</span>{% endif %}
+  <a class="btn btn-outline-primary btn-sm ms-2" href="{% url 'event_detail' r.event.pk %}">{% if r.attended %}Feedback{% else %}QR code{% endif %}</a></div></div></div>
+{% empty %}<p class="text-mut">You have not registered for any event yet. <a href="{% url 'event_list' %}">Browse events</a>.</p>{% endfor %}
+{% endblock %}

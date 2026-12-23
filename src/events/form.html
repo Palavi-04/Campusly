@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card mx-auto" style="max-width:720px"><div class="card-body p-4">
+  <h2 class="mb-3">{{ title }}</h2>
+  <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include "form_fields.html" %}
+    <button class="btn btn-primary">Save event</button> <a class="btn btn-outline-secondary" href="{% url 'event_list' %}">Cancel</a></form>
+</div></div>
+{% endblock %}

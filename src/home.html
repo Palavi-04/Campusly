@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-5 fw-bold">Campusly</h1>
+  <p class="lead text-mut">College Event &amp; Club Management System. Register for events, join clubs and mark attendance with a QR code.</p>
+  <a class="btn btn-primary btn-lg me-2" href="{% url 'register' %}">Get started</a>
+  <a class="btn btn-outline-primary btn-lg" href="{% url 'login' %}">Login</a>
+</div>
+{% if events %}
+<h4 class="mb-3">Upcoming events</h4>
+<div class="row g-3">{% for event in events %}<div class="col-md-4">{% include "event_card.html" %}</div>{% endfor %}</div>
+<p class="text-mut mt-3">Log in to register for events.</p>
+{% endif %}
+{% endblock %}

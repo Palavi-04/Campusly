@@ -1,0 +1,17 @@
+<div class="card h-100 shadow-sm">
+  <div class="card-body d-flex flex-column">
+    {% if event.image %}<img class="event-img mb-2" src="{{ event.image.url }}" alt="">{% else %}<div class="event-img mb-2">event image</div>{% endif %}
+    <h5 class="card-title mb-1">{{ event.title }}</h5>
+    <div class="text-mut small">{{ event.date|date:"d M Y" }} &middot; {{ event.time|time:"h:i A" }} &middot; {{ event.venue }}</div>
+    <div class="small mt-1"><span class="badge bg-secondary">{{ event.category }}</span>{% if event.club %} <span class="badge bg-light text-dark border">{{ event.club.name }}</span>{% endif %}</div>
+    {% if event.registration_open %}<div class="text-success fw-semibold mt-2">Seats left: {{ event.seats_left }}</div>
+    {% else %}<div class="text-danger fw-semibold mt-2">Registration Closed</div>{% endif %}
+    <div class="mt-auto pt-3 d-flex gap-2">
+      {% if event.is_registered %}<a class="btn btn-success btn-sm" href="{% url 'event_detail' event.pk %}">Registered</a>
+      {% elif user.is_student and event.registration_open %}
+        <form method="post" action="{% url 'event_register' event.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm">Register</button></form>
+      {% endif %}
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'event_detail' event.pk %}">Details</a>
+    </div>
+  </div>
+</div>

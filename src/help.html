@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Help{% endblock %}
+{% block content %}
+<h2>Help &amp; FAQs</h2>
+<div class="accordion mt-3" id="faq">
+  <div class="card card-body mb-3"><h5>How do I register for an event?</h5><p class="mb-0">Open <b>Events</b>, choose an event and click <b>Register</b>. A unique QR code is shown on the event page and emailed to you.</p></div>
+  <div class="card card-body mb-3"><h5>How is my attendance marked?</h5><p class="mb-0">Show your QR code at the entrance. The organizer scans it with the Campusly scanner and your attendance is recorded once.</p></div>
+  <div class="card card-body mb-3"><h5>Why can't I register?</h5><p class="mb-0">Registration closes when the deadline has passed or all seats are taken. You can register only once for an event.</p></div>
+  <div class="card card-body mb-3"><h5>How do I join a club?</h5><p class="mb-0">Open <b>Clubs</b>, select a club and send a membership request. The Club Leader approves or rejects it and you get a notification.</p></div>
+  <div class="card card-body mb-3"><h5>When can I give feedback?</h5><p class="mb-0">After your attendance is recorded, open the event page and click <b>Give feedback</b>. You can submit feedback once.</p></div>
+  <div class="card card-body mb-3"><h5>I forgot my password.</h5><p class="mb-0">Use <a href="{% url 'password_reset' %}">Forgot password</a> on the login page. A reset link is sent to your registered email.</p></div>
+  <div class="card card-body"><h5>Need more help?</h5><p class="mb-0">Contact the administrator at events@college.edu.</p></div>
+</div>
+{% endblock %}

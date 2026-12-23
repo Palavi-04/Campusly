@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ club.name }}{% endblock %}
+{% block content %}
+<nav class="small mb-3"><a href="{% url 'club_list' %}">Clubs</a> &rsaquo; {{ club.name }}</nav>
+<div class="row g-4">
+  <div class="col-lg-8"><div class="card"><div class="card-body">
+    <h2>{{ club.name }} {% if club.status != 'APPROVED' %}<span class="badge bg-warning text-dark fs-6">{{ club.get_status_display }}</span>{% endif %}</h2>
+    <p class="text-mut">Leader: {{ club.leader.name|default:"-" }} &middot; {{ club.members_count }} members</p>
+    <p style="white-space:pre-line">{{ club.description }}</p>
+    {% if can_manage %}<a class="btn btn-outline-primary btn-sm" href="{% url 'club_requests' club.pk %}">Members &amp; requests</a>
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'club_announce' club.pk %}">Send announcement</a>{% endif %}
+  </div></div>
+  <h4 class="mt-4">Club events</h4>
+  {% for e in events %}<div class="card mb-2"><div class="card-body"><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a> <span class="text-mut small">&middot; {{ e.date|date:"d M Y" }}</span></div></div>{% empty %}<p class="text-mut">No events yet.</p>{% endfor %}
+  <h4 class="mt-4">Announcements</h4>
+  {% if can_see_news %}{% for a in announcements %}<div class="card mb-2"><div class="card-body"><b>{{ a.title }}</b><div class="text-mut small">{{ a.posted_on|date:"d M Y" }}</div><p class="mb-0" style="white-space:pre-line">{{ a.message }}</p></div></div>{% empty %}<p class="text-mut">No announcements yet.</p>{% endfor %}
+  {% else %}<p class="text-mut">Join this club to read its announcements.</p>{% endif %}</div>
+  <div class="col-lg-4"><div class="card text-center"><div class="card-body"><h5>Membership</h5>
+    {% if user.is_student %}
+      {% if membership %}<span class="badge bg-{% if membership.status == 'APPROVED' %}success{% elif membership.status == 'PENDING' %}warning text-dark{% else %}danger{% endif %} fs-6">{{ membership.get_status_display }}</span>
+      {% elif club.status == 'APPROVED' %}<form method="post" action="{% url 'club_join' club.pk %}">{% csrf_token %}<button class="btn btn-primary w-100">Request to join</button></form>{% endif %}
+    {% else %}<p class="text-mut mb-0">Only students can join clubs.</p>{% endif %}
+  </div></div></div>
+</div>
+{% endblock %}

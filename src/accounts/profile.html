@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5"><div class="card"><div class="card-body">
+    <h4>My profile</h4><p class="text-mut mb-3">{{ user.email }} &middot; {{ user.get_role_display }}</p>
+    <form method="post" novalidate>{% csrf_token %}{% include "form_fields.html" %}<button class="btn btn-primary">Save changes</button></form>
+  </div></div></div>
+  <div class="col-lg-7">
+    <div class="card mb-3"><div class="card-body"><h5>Registered events</h5>
+      {% for r in registrations %}<div class="d-flex justify-content-between border-bottom py-2"><a href="{% url 'event_detail' r.event.pk %}">{{ r.event.title }}</a><span class="text-mut small">{{ r.event.date|date:"d M Y" }}</span></div>
+      {% empty %}<p class="text-mut mb-0">No registered events yet.</p>{% endfor %}</div></div>
+    <div class="card"><div class="card-body"><h5>Club memberships</h5>
+      {% for m in memberships %}<a class="badge bg-primary text-decoration-none me-1" href="{% url 'club_detail' m.club.pk %}">{{ m.club.name }}</a>
+      {% empty %}<p class="text-mut mb-0">You have not joined any club yet.</p>{% endfor %}</div></div>
+  </div>
+</div>
+{% endblock %}
