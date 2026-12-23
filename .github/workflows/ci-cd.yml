@@ -74,7 +74,14 @@ jobs:
     name: Deploy to production
     needs: release
     runs-on: ubuntu-latest
-    environment: production        # add required reviewers = manual approval (Continuous Delivery)
+    environment: production
+    env:
+      DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
     steps:
       - name: Trigger deployment on the hosting platform
-        run: curl -fsS -X POST "${{ secrets.DEPLOY_HOOK_URL }}"
+        if: env.DEPLOY_HOOK_URL != ''
+        run: curl -fsS -X POST "$DEPLOY_HOOK_URL"
+
+      - name: Deployment not configured
+        if: env.DEPLOY_HOOK_URL == ''
+        run: echo "Deployment skipped - hosting is not configured."
