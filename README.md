@@ -88,18 +88,6 @@ flake8 . --config ../.flake8
 The tests cover registration/login rules, password and participant-limit boundaries, duplicate and closed
 registration, QR validation, duplicate attendance, feedback rules, club workflow, permissions and reports.
 
-## CI/CD (GitHub Actions)
-`.github/workflows/ci-cd.yml` builds, lints, checks migrations and runs the tests on every push and pull request,
-packages a release artifact from `main`, and deploys after approval of the `production` environment.
-Add the secret `DEPLOY_HOOK_URL` (for example the Render deploy hook) in *Settings → Secrets and variables → Actions*.
-
-## Deploy (example: Render)
-1. Push the repository to GitHub and create a **Web Service** on Render.
-2. Build command: `./build.sh` &nbsp; Start command: `cd backend && gunicorn campusly.wsgi`
-3. Environment variables: `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS=your-app.onrender.com`,
-   `CSRF_TRUSTED_ORIGINS=https://your-app.onrender.com`, `DJANGO_PRODUCTION=1`, and the email settings.
-4. SQLite is stored in a file; for real production use a persistent disk or switch `DATABASES` to PostgreSQL
-   (no model code changes are needed).
 
 ## Scheduled reminders
 Run once a day (cron / scheduler): `python manage.py send_reminders` – emails students about events starting tomorrow.
