@@ -76,7 +76,7 @@ Emails are printed in the terminal until you set `EMAIL_HOST_USER` and `EMAIL_HO
 3. As the student, open the event again and click **Give feedback**.
 4. As the **administrator**, open **Reports** to see registrations, attendance and ratings; download the CSV.
 
-> Camera scanning needs HTTPS or `localhost`. Each QR code also shows its text code on the event page, so an organizer can paste it instead of scanning.
+> Camera scanning needs HTTPS or `localhost`. Each QR code also shows its text code on the event page, so an organizer can paste it instead of scanning. 
 
 ## Tests and quality
 ```bash
